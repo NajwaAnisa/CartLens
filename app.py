@@ -236,9 +236,34 @@ def tab_ringkasan():
 # ------------------------------ UI ------------------------------
 st.title("🧾 CartLens")
 st.write("Masukkan foto struk. Sistem membaca itemnya, menebak kategori, lalu menghitung kebutuhan, keinginan, dan sisa uang.")
-
+st.markdown(
+    """
+    <style>
+    [data-testid="stSidebarNavSeparator"] {
+        display: none;
+    }
+    [data-testid="stSidebarContent"] {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    [data-testid="stSidebarUserContent"] {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 1rem;
+    }
+    [data-testid="stSidebarUserContent"] [data-testid="stPopover"] {
+        align-self: flex-end;
+        width: fit-content;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 with st.sidebar:
-    with st.expander("⚙️ Pengaturan", expanded=False):
+    with st.popover("⚙️", help="Pengaturan model"):
         mode = st.radio(
             "Mode model",
             ["cadangan", "kelas"],
