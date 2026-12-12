@@ -9,6 +9,7 @@ import streamlit as st
 from PIL import Image, ImageOps
 
 import modeling
+from sidebar_ui import render_sidebar
 from budget_utils import BATAS, JENIS_OPTIONS, hitung_ringkasan, lengkapi_tabel, rp
 from insight_utils import budget_kating, cari_anomali
 from receipt_utils import footer_start, group_lines, normalize_lines, parse_items, parse_manual_text
