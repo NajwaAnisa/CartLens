@@ -237,6 +237,7 @@ def tab_ringkasan():
 # ------------------------------ UI ------------------------------
 st.title("🧾 CartLens")
 st.write("Masukkan foto struk. Sistem membaca itemnya, menebak kategori, lalu menghitung kebutuhan, keinginan, dan sisa uang.")
+mode, ambang, show_raw = render_sidebar(MODE_AWAL, modeling.AMBANG_DEFAULT, key_prefix="main_", show_debug=True)
 st.markdown(
     """
     <style>
