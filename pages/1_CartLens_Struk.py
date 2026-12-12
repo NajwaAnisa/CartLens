@@ -148,6 +148,32 @@ def main():
     st.markdown('<p class="cl-judul">🛒 CartLens</p><p class="cl-sub">Isi struk belanjamu, lalu lihat '
                 'CartLens menebak kategorinya.</p>', unsafe_allow_html=True)
 
+    st.markdown(
+        """
+        <style>
+        [data-testid="stSidebarNavSeparator"] {
+            display: none;
+        }
+        [data-testid="stSidebarContent"] {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        [data-testid="stSidebarUserContent"] {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: 1rem;
+        }
+        [data-testid="stSidebarUserContent"] [data-testid="stPopover"] {
+            align-self: flex-end;
+            width: fit-content;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     with st.sidebar:
         st.header("Pengaturan")
         mode = st.radio("Mode model", ["cadangan", "kelas"], index=0 if MODE_AWAL == "cadangan" else 1,
