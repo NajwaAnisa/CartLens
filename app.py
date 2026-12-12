@@ -238,15 +238,29 @@ st.title("🧾 CartLens")
 st.write("Masukkan foto struk. Sistem membaca itemnya, menebak kategori, lalu menghitung kebutuhan, keinginan, dan sisa uang.")
 
 with st.sidebar:
-    st.header("Pengaturan")
-    mode = st.radio("Mode model", ["cadangan", "kelas"], index=0 if MODE_AWAL == "cadangan" else 1,
-                    format_func=lambda m: {"cadangan": "lainnya = cadangan saat ragu",
-                                           "kelas": "lainnya dilatih sebagai kategori"}[m])
-    ambang = st.slider("Ambang keyakinan", 0.1, 0.9, float(modeling.AMBANG_DEFAULT), 0.05,
-                       help="Mode cadangan: di bawah ambang → dialihkan ke lainnya. Mode kelas: di bawah ambang → ⚠️.")
-    show_raw = st.checkbox("🐞 Debug OCR (teks lengkap)", value=False,
-                           help="Tampilkan semua teks hasil OCR: baris gabungan dan tiap deteksi mentah beserta confidence. Matikan kalau tidak dipakai.")
-
+    with st.expander("⚙️ Pengaturan", expanded=False):
+        mode = st.radio(
+            "Mode model",
+            ["cadangan", "kelas"],
+            index=0 if MODE_AWAL == "cadangan" else 1,
+            format_func=lambda m: {
+                "cadangan": "lainnya = cadangan saat ragu",
+                "kelas": "lainnya dilatih sebagai kategori",
+            }[m],
+        )
+        ambang = st.slider(
+            "Ambang keyakinan",
+            0.1,
+            0.9,
+            float(modeling.AMBANG_DEFAULT),
+            0.05,
+            help="Mode cadangan: di bawah ambang → dialihkan ke lainnya. Mode kelas: di bawah ambang → ⚠️.",
+        )
+        show_raw = st.checkbox(
+            "🐞 Debug OCR (teks lengkap)",
+            value=False,
+            help="Tampilkan semua teks hasil OCR: baris gabungan dan tiap deteksi mentah beserta confidence. Matikan kalau tidak dipakai.",
+        )
 try:
     bundle = load_bundle(mode)
 except FileNotFoundError as e:
