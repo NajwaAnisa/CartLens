@@ -175,11 +175,25 @@ def main():
         unsafe_allow_html=True,
     )
     with st.sidebar:
-        st.header("Pengaturan")
-        mode = st.radio("Mode model", ["cadangan", "kelas"], index=0 if MODE_AWAL == "cadangan" else 1,
-                        key=KUNCI + "mode", format_func=lambda m: {"cadangan": "lainnya = cadangan saat ragu",
-                                                                  "kelas": "lainnya dilatih sebagai kategori"}[m])
-        ambang = st.slider("Ambang keyakinan", 0.1, 0.9, float(modeling.AMBANG_DEFAULT), 0.05, key=KUNCI + "ambang")
+        with st.popover("", icon=":material/settings:", help="Pengaturan model"):
+            mode = st.radio(
+                "Mode model",
+                ["cadangan", "kelas"],
+                index=0 if MODE_AWAL == "cadangan" else 1,
+                key=KUNCI + "mode",
+                format_func=lambda m: {
+                    "cadangan": "lainnya = cadangan saat ragu",
+                    "kelas": "lainnya dilatih sebagai kategori",
+                }[m],
+            )
+            ambang = st.slider(
+                "Ambang keyakinan",
+                0.1,
+                0.9,
+                float(modeling.AMBANG_DEFAULT),
+                0.05,
+                key=KUNCI + "ambang",
+            )
     try:
         bundle = muat_model(mode)
     except FileNotFoundError as e:
